@@ -2,7 +2,7 @@ import productmodel from "../models/productmodel.js";
 import fs from "fs";
 import path from "path";
 
-/* ADD PRODUCT */
+
 export const Addproduct = async (req, res) => {
   try {
     if (!req.file) {
@@ -39,7 +39,7 @@ export const Addproduct = async (req, res) => {
   }
 };
 
-/* DELETE PRODUCT */
+
 export const Delproduct = async (req, res) => {
   try {
     const { id } = req.params;
@@ -52,7 +52,7 @@ export const Delproduct = async (req, res) => {
       });
     }
 
-    // delete image from uploads folder
+
     const imagePath = path.join("uploads", product.image);
     fs.unlink(imagePath, (err) => {
       if (err) console.log("Image delete error:", err);
@@ -73,7 +73,7 @@ export const Delproduct = async (req, res) => {
   }
 };
 
-/* LIST PRODUCTS */
+
 export const listproduct = async (req, res) => {
   try {
     const products = await productmodel.find({});

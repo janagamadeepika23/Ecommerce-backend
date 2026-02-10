@@ -10,9 +10,7 @@ import orderRouter from "./routes/orderroute.js";
 const app = express();
 const port = process.env.PORT || 4000;
 
-/* =====================
-   MIDDLEWARE
-===================== */
+
 app.use(express.json());
 
 app.use(
@@ -23,19 +21,12 @@ app.use(
   })
 );
 
-/* =====================
-   STATIC FILES
-===================== */
+
 app.use("/images", express.static("uploads"));
 
-/* =====================
-   DATABASE
-===================== */
 connectDB();
 
-/* =====================
-   ROUTES
-===================== */
+
 app.use("/api/product", productRouter);
 app.use("/api/user", userRouter);
 app.use("/api/cart", cartRouter);
